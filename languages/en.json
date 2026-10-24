@@ -1,7 +1,7 @@
 {
     "simraki-cursed-items": {
-        "BlockUnequip": "You cannot unequip a cursed item",
-        "BlockUnattune": "You cannot unattune from a cursed item",
+        "BlockUnequip": "You cannot unequip this item",
+        "BlockUnattune": "You cannot unattune from this item",
         "Cursed": "Cursed",
         "CursedItemTitle": "Curse Details",
         "CursedItemDescHint": "The curse description is located in the \"Description\" tab",

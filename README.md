@@ -62,8 +62,6 @@ Requirements:
 
 ## Compatibility
 
-- Foundry VTT **v13+**
-- D&D 5e system
 - **libWrapper** - required for the effect list filtering
 - Visual Active Effects - fully supported. Unrevealed cursed effects are filtered out
 - Tidy 5e Sheets
@@ -81,6 +79,14 @@ Requirements:
 - **How do I hide an effect so it appears cursed?**
     - Mark Active Effect as cursed in its settings window (check `Curse Effect` checkbox).
 
+---
+
+## Other my modules
+
+- **[Simraki's Character Monitor](https://foundryvtt.com/packages/simraki-character-monitor)** - monitoring
+  module for D&D5e
+- **[Simraki's Cursed Items](https://foundryvtt.com/packages/simraki-cursed-items)** - adds support for cursed items
+  in D&D5e
 ---
 
 ## License

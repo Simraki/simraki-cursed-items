@@ -25,12 +25,12 @@ function blockCursedItemActions(item, changes) {
     const isUnattuneBlocked = getSetting(SETTING.REQUIRE_ATTUNEMENT) && getSetting(SETTING.BLOCK_BREAKS_ATTUNE)
 
     if (isUnequipBlocked && changes.system?.equipped === false) {
-        ui.notifications.warn(game.i18n.localize(`${MODULE_ID}.BlockUnequip`))
+        ui.notifications.warn(_loc(`${MODULE_ID}.BlockUnequip`))
         return false
     }
 
     if (isUnattuneBlocked && changes.system?.attuned === false) {
-        ui.notifications.warn(game.i18n.localize(`${MODULE_ID}.BlockUnattune`))
+        ui.notifications.warn(_loc(`${MODULE_ID}.BlockUnattune`))
         return false
     }
 }

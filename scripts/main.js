@@ -21,13 +21,13 @@ Hooks.once('ready', () => {
     if (game.modules.get('lib-wrapper')?.active) {
         libWrapper.register(
             MODULE_ID,
-            'game.dnd5e.applications.components.EffectsElement.prepareCategories',
-            prepareCategoriesWrapper,
+            'CONFIG.ActiveEffect.documentClass.prototype.isConcealed',
+            isConcealedWrapper,
             'WRAPPER',
         )
     } else {
         // eslint-disable-next-line no-console
-        console.warn(`[${MODULE_ID}] lib-wrapper not active, prepareCategories wrapper disabled`)
+        console.warn(`[${MODULE_ID}] lib-wrapper not active, isConcealed wrapper disabled`)
     }
     if (game.modules.get('tidy5e-sheet')?.active) {
         registerTidy5eHooks()
@@ -35,20 +35,19 @@ Hooks.once('ready', () => {
 })
 
 // -----------------------
-// HIDE EFFECTS ON ITEM TAB
+//      HIDE EFFECTS
 // -----------------------
 
-function prepareCategoriesWrapper(original, effects, ...args) {
-    if (game.user.isGM || getSetting(SETTING.SHOW_UNREVEALED_EFFECTS)) {
-        return original(effects, ...args)
-    }
+function isConcealedWrapper(wrapped, ...args) {
+    if (wrapped(...args)) return true
 
-    const filtered = effects.filter((effect) => {
-        if (!getIsCursed(effect)) return true
-        return getCursedStage(effect.parent) !== CURSED_STAGE.UNREVEALED
-    })
+    if (!getIsCursed(this)) return false
+    if (game.user.isGM || getSetting(SETTING.SHOW_UNREVEALED_EFFECTS)) return false
 
-    return original(filtered, ...args)
+    const parent = this.parent
+    if (!parent || !VALID_TYPES.has(parent.type)) return false
+
+    return getCursedStage(parent) === CURSED_STAGE.UNREVEALED
 }
 
 // -----------------------
@@ -126,8 +125,10 @@ async function insertCurseDesc(item, descBlock) {
 // -----------------------
 
 Hooks.on('renderActiveEffectConfig', async (app, html, data) => {
+    if (!game.user.isGM) return
+
     const tab = app.element?.querySelector('.tab[data-tab="details"]')
-    if (!tab) return
+    if (!tab || tab.querySelector('.curse-details-section')) return
 
     const isCursed = getIsCursed(app.document)
     const effectDetailsHTML = await foundry.applications.handlebars.renderTemplate(TEMPLATES.EFFECT_DETAIL, {
@@ -142,7 +143,7 @@ Hooks.on('renderActiveEffectConfig', async (app, html, data) => {
 // -----------------------
 
 Hooks.on('visual-active-effects.prepareActiveEffectContext', (effect, context) => {
-    if (game.user.isGM || getSetting(SETTING.SHOW_UNREVEALED_EFFECTS)) return
+    if (game.user.isGM || getSetting(SETTING.SHOW_UNREVEALED_EFFECTS)) return true
 
     const parent = effect.parent
     if (!parent || !VALID_TYPES.has(parent.type)) return true
@@ -159,49 +160,54 @@ Hooks.on('visual-active-effects.prepareActiveEffectContext', (effect, context) =
 
 export function registerTidy5eHooks() {
     Hooks.once('tidy5e-sheet.ready', (api) => {
+        if (typeof api?.models?.HandlebarsContent !== 'function' || typeof api?.registerItemContent !== 'function') {
+            console.warn(`[${MODULE_ID}] Tidy5e API doesn't match expected format`)
+            return
+        }
+
         const stageField = new foundry.data.fields.StringField(
             { gmOnly: true, required: true, initial: CURSED_STAGE.NONE },
             { name: `flags.${MODULE_ID}.${FLAGS.ITEM.CURSED}` },
         )
 
-        api.registerItemContent(
-            new api.models.HandlebarsContent({
-                path: TEMPLATES.ITEM_DETAIL,
-                enabled: (context) => {
-                    const item = context.item
-                    if (!item || !VALID_TYPES.has(item.type)) return false
-                    if (!canViewCurse(item)) return false
+        const content = new api.models.HandlebarsContent({
+            path: TEMPLATES.ITEM_DETAIL,
+            injectParams: {
+                selector: 'div.form-group.split-group:has(select[data-name="system.attunement"])',
+                position: 'afterend',
+            },
+            enabled: (context) => {
+                const item = context.item
+                if (!item || !VALID_TYPES.has(item.type)) return false
+                if (!canViewCurse(item)) return false
 
-                    return true
-                },
-                getData: (context) => {
-                    const item = context.item
+                return true
+            },
+            getData: (context) => {
+                const item = context.item
 
-                    if (item && getCursedStage(item) !== CURSED_STAGE.NONE) {
-                        const flagPath = `flags.${MODULE_ID}.${FLAGS.ITEM.DESC}`
-                        const rawContent = item.getFlag(MODULE_ID, FLAGS.ITEM.DESC) ?? ''
+                if (item && getCursedStage(item) !== CURSED_STAGE.NONE) {
+                    const flagPath = `flags.${MODULE_ID}.${FLAGS.ITEM.DESC}`
+                    const rawContent = item.getFlag(MODULE_ID, FLAGS.ITEM.DESC) ?? ''
 
-                        context.itemDescriptions.push({
-                            enriched: rawContent,
-                            content: rawContent,
-                            field: flagPath,
-                            label: game.i18n.localize(`${MODULE_ID}.CursedItemDescTitle`),
-                        })
-                    }
+                    context.itemDescriptions.push({
+                        enriched: rawContent,
+                        content: rawContent,
+                        field: flagPath,
+                        label: _loc(`${MODULE_ID}.CursedItemDescTitle`),
+                    })
+                }
 
-                    return {
-                        ...context,
-                        source: context.item,
-                        stageField,
-                        stages: CURSED_STAGE_VALUES,
-                        disabled: !context.editable,
-                    }
-                },
-                injectParams: {
-                    selector: 'div.form-group.split-group:has(select[data-tidy-field="system.attunement"])',
-                    position: 'afterend',
-                },
-            }),
-        )
+                return {
+                    ...context,
+                    source: context.item,
+                    stageField,
+                    stages: CURSED_STAGE_VALUES,
+                    disabled: !context.editable,
+                }
+            },
+        })
+
+        api.registerItemContent(content)
     })
 }

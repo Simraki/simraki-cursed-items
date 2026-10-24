@@ -1,9 +1,15 @@
 # Changelog
 
+## 0.3.0 - 2026-10-24
+
+- Bump to Foundry 14 + DnD 6
+- Remove 'Loot' from valid types
+- Fix Tidy5E support
+- Hide 'Cursed Effect' checkbox from non-GM
+
 ## 0.2.1 - 2026-07-21
 
 - Upd Tidy5E support
-
 
 ## 0.2.0 - 2026-07-09
 

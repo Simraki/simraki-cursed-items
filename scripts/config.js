@@ -1,5 +1,5 @@
 export const MODULE_ID = 'simraki-cursed-items'
-export const VALID_TYPES = new Set(['consumable', 'container', 'equipment', 'loot', 'tool', 'weapon'])
+export const VALID_TYPES = new Set(['consumable', 'container', 'equipment', 'tool', 'weapon'])
 export const CURSED_STAGE = Object.freeze({
     NONE: 'none',
     UNREVEALED: 'unrevealed',
