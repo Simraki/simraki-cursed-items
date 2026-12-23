@@ -1,7 +1,7 @@
 {
     "simraki-cursed-items": {
-        "BlockUnequip": "You cannot unequip this item",
-        "BlockUnattune": "You cannot unattune from this item",
+        "BlockUnequip": "The item will not budge",
+        "BlockUnattune": "Your bond with the item will not break",
         "Cursed": "Cursed",
         "CursedItemTitle": "Curse Details",
         "CursedItemDescHint": "The curse description is located in the \"Description\" tab",
@@ -19,15 +19,21 @@
                 "Name": "Show unrevealed cursed effects",
                 "Hint": "Show effects from both revealed and unrevealed curses"
             },
+            "ShowInventoryIcon": {
+                "Name": "Show curse icon in inventory",
+                "Hint": "Players see it only for revealed curses"
+            },
             "RequireAttunement": {
                 "Name": "Curses require attunement",
                 "Hint": "Does not affect existing curses on items without attunement - they remain active"
             },
             "BlockUnequip": {
-                "Name": "Prevent unequipping cursed items"
+                "Name": "Prevent unequipping cursed items",
+                "Hint": "Players cannot unequip an item with a curse, even an unrevealed one"
             },
             "BlockUnattune": {
-                "Name": "Prevent breaking attunement from cursed items"
+                "Name": "Prevent breaking attunement from cursed items",
+                "Hint": "Works only when \"Curses require attunement\" is on"
             }
         }
     }

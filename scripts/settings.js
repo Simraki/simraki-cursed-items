@@ -1,5 +1,4 @@
 import { MODULE_ID, SETTING } from './config.js'
-import { updateItemBlockActions } from './blockHooks.js'
 
 function onRenderSettingsConfig(app) {
     if (!game.user.isGM) return
@@ -19,39 +18,47 @@ export function registerSettings() {
     Hooks.on('renderSettingsConfig', onRenderSettingsConfig)
 
     game.settings.register(MODULE_ID, SETTING.BLOCK_UNEQUIP, {
-        name: 'simraki-cursed-items.Settings.BlockUnequip.Name',
+        name: `${MODULE_ID}.Settings.BlockUnequip.Name`,
+        hint: `${MODULE_ID}.Settings.BlockUnequip.Hint`,
         type: Boolean,
         default: false,
         scope: 'world',
         config: true,
-        onChange: updateItemBlockActions,
     })
 
     game.settings.register(MODULE_ID, SETTING.SHOW_UNREVEALED_EFFECTS, {
-        name: 'simraki-cursed-items.Settings.ShowUnrevealedCursedEffects.Name',
-        hint: 'simraki-cursed-items.Settings.ShowUnrevealedCursedEffects.Hint',
+        name: `${MODULE_ID}.Settings.ShowUnrevealedCursedEffects.Name`,
+        hint: `${MODULE_ID}.Settings.ShowUnrevealedCursedEffects.Hint`,
         type: Boolean,
         default: false,
+        scope: 'world',
+        config: true,
+    })
+
+    game.settings.register(MODULE_ID, SETTING.SHOW_INVENTORY_ICON, {
+        name: `${MODULE_ID}.Settings.ShowInventoryIcon.Name`,
+        hint: `${MODULE_ID}.Settings.ShowInventoryIcon.Hint`,
+        type: Boolean,
+        default: true,
         scope: 'world',
         config: true,
     })
 
     game.settings.register(MODULE_ID, SETTING.REQUIRE_ATTUNEMENT, {
-        name: 'simraki-cursed-items.Settings.RequireAttunement.Name',
-        hint: 'simraki-cursed-items.Settings.RequireAttunement.Hint',
+        name: `${MODULE_ID}.Settings.RequireAttunement.Name`,
+        hint: `${MODULE_ID}.Settings.RequireAttunement.Hint`,
         type: Boolean,
         default: true,
         scope: 'world',
         config: true,
-        onChange: updateItemBlockActions,
     })
 
     game.settings.register(MODULE_ID, SETTING.BLOCK_BREAKS_ATTUNE, {
-        name: 'simraki-cursed-items.Settings.BlockUnattune.Name',
+        name: `${MODULE_ID}.Settings.BlockUnattune.Name`,
+        hint: `${MODULE_ID}.Settings.BlockUnattune.Hint`,
         type: Boolean,
         default: false,
         scope: 'world',
         config: true,
-        onChange: updateItemBlockActions,
     })
 }

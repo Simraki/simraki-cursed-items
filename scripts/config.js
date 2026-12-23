@@ -11,6 +11,12 @@ export const CURSED_STAGE_VALUES = {
     [CURSED_STAGE.REVEALED]: `${MODULE_ID}.CursedStage.Revealed`,
 }
 
+export const CURSE_ICON = 'systems/dnd5e/icons/svg/statuses/cursed.svg'
+export const CURSED_STAGE_COLORS = {
+    [CURSED_STAGE.UNREVEALED]: '#ffa726',
+    [CURSED_STAGE.REVEALED]: '#ff5252',
+}
+
 export const FLAGS = Object.freeze({
     ITEM: {
         DESC: 'curseDesc',
@@ -26,6 +32,7 @@ export const SETTING = Object.freeze({
     BLOCK_UNEQUIP: 'blockUnequip',
     BLOCK_BREAKS_ATTUNE: 'blockUnattune',
     REQUIRE_ATTUNEMENT: 'requireAttunement',
+    SHOW_INVENTORY_ICON: 'showInventoryIcon',
 })
 
 export const TEMPLATES = Object.freeze({
